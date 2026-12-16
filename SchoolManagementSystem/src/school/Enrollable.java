@@ -1,3 +1,4 @@
+package school;
 
 public interface Enrollable {
 	boolean canEnroll(Person person);
