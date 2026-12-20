@@ -188,4 +188,97 @@ public class ReleaseTests {
 
 	// course edge cases vv
 
+	@Test
+	public void testCourseConstructor() {
+		Course c = new Course("", 0);
+		System.out.println(c.getClassName());
+		System.out.println(c.getCapacity());
+	}
+
+	@Test
+	public void testGetClassName() {
+		Course c = new Course("", 5);
+		System.out.println(c.getClassName());
+	}
+
+	@Test
+	public void testGetCapacity() {
+		Course c = new Course("Math", -1);
+		System.out.println(c.getCapacity());
+	}
+
+	@Test
+	public void testGetEnrolledStudents() {
+		Course c = new Course("Math", 30);
+		System.out.println(c.getEnrolledStudents().size());
+	}
+
+	@Test
+	public void testGetTeacher() {
+		Course c = new Course("Math", 30);
+		System.out.println(c.getTeacher());
+	}
+
+	@Test
+	public void testSetTeacher() {
+		Course c = new Course("Math", 30);
+		Teacher t = new Teacher("Neel", 40, 2, "Math");
+		c.setTeacher(t);
+		c.setTeacher(null);
+		System.out.println(c.getTeacher().getName());
+	}
+
+	@Test
+	public void testCourseGetAverageGrade() {
+		Course c = new Course("Math", 30);
+		System.out.println(c.getAverageGrade());
+	}
+
+	@Test
+	public void testCanEnroll() {
+		Course c = new Course("Math", 1);
+		Student s1 = new Student("Abhi", 19, 1, 12);
+		Student s2 = new Student("Neel", 16, 3, 10);
+		Person p = new Person("Neel", 40, 4);
+		c.enroll(s1);
+		System.out.println(c.canEnroll(s2));
+		System.out.println(c.canEnroll(p));
+		System.out.println(c.canEnroll(null));
+	}
+
+	@Test
+	public void testCanRemove() {
+		Course c = new Course("Math", 30);
+		Student s = new Student("Abhi", 19, 1, 12);
+		System.out.println(c.canRemove(s));
+	}
+
+	@Test
+	public void testEnroll() {
+		Course c = new Course("Math", 30);
+		Student s = new Student("Abhi", 19, 1, 12);
+		System.out.println(c.enroll(s));
+		System.out.println(c.enroll(s));
+		System.out.println(c.enroll(null));
+	}
+
+	@Test
+	public void testRemove() {
+		Course c = new Course("Math", 30);
+		Student s = new Student("Abhi", 19, 1, 12);
+		System.out.println(c.remove(s));
+	}
+
+	@Test
+	public void testGetCourseType() {
+		Course c = new Course("", 0);
+		System.out.println(c.getCourseType());
+	}
+
+	@Test
+	public void testGetLocationInfo() {
+		Course c = new Course("", 0);
+		System.out.println(c.getLocationInfo());
+	}
+
 }
