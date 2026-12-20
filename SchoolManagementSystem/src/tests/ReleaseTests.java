@@ -350,4 +350,143 @@ public class ReleaseTests {
 		Course c = new InPersonCourse("", 0, "");
 		System.out.println(c.getLocationInfo());
 	}
+
+	// school manager edge cases vvvv
+
+	@Test
+	public void testManagerConstructor() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.getStudents().size());
+		System.out.println(m.getTeachers().size());
+		System.out.println(m.getCourses().size());
+	}
+
+	@Test
+	public void testManagerAddStudent() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.addStudent("Abhi", 19, 1, 12));
+		System.out.println(m.addStudent("Neel", 16, 1, 10));
+	}
+
+	@Test
+	public void testManagerAddTeacher() {
+		SchoolManager m = new SchoolManager();
+		m.addStudent("Abhi", 19, 1, 12);
+		System.out.println(m.addTeacher("Neel", 40, 1, "Math"));
+	}
+
+	@Test
+	public void testManagerAddCourse() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.addCourse("Math", 30));
+		System.out.println(m.addCourse("math", 30));
+	}
+
+	@Test
+	public void testManagerAddOnlineCourse() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.addOnlineCourse("", 0, ""));
+		System.out.println(m.addOnlineCourse("", 0, ""));
+	}
+
+	@Test
+	public void testManagerAddInPersonCourse() {
+		SchoolManager m = new SchoolManager();
+		m.addOnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		System.out.println(m.addInPersonCourse("Math", 30, "Room 101"));
+	}
+
+	@Test
+	public void testManagerFindStudent() {
+		SchoolManager m = new SchoolManager();
+		m.addTeacher("Neel", 40, 2, "Math");
+		System.out.println(m.findStudent(2));
+		System.out.println(m.findStudent(99));
+	}
+
+	@Test
+	public void testManagerFindTeacher() {
+		SchoolManager m = new SchoolManager();
+		m.addStudent("Abhi", 19, 1, 12);
+		System.out.println(m.findTeacher(1));
+	}
+
+	@Test
+	public void testManagerFindCourse() {
+		SchoolManager m = new SchoolManager();
+		m.addCourse("Math", 30);
+		System.out.println(m.findCourse(null));
+		System.out.println(m.findCourse("Science"));
+	}
+
+	@Test
+	public void testManagerRemoveStudent() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.removeStudent(99));
+	}
+
+	@Test
+	public void testManagerRemoveCourse() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.removeCourse("Nope"));
+	}
+
+	@Test
+	public void testManagerEnrollStudent() {
+		SchoolManager m = new SchoolManager();
+		m.addStudent("Abhi", 19, 1, 12);
+		m.addStudent("Neel", 16, 3, 10);
+		m.addCourse("Math", 1);
+		System.out.println(m.enrollStudent(1, "Math"));
+		System.out.println(m.enrollStudent(3, "Math"));
+		System.out.println(m.enrollStudent(99, "Math"));
+	}
+
+	@Test
+	public void testManagerDropStudent() {
+		SchoolManager m = new SchoolManager();
+		m.addStudent("Abhi", 19, 1, 12);
+		m.addCourse("Math", 30);
+		System.out.println(m.dropStudent(1, "Math"));
+		System.out.println(m.dropStudent(1, "Nope"));
+	}
+
+	@Test
+	public void testManagerAssignTeacher() {
+		SchoolManager m = new SchoolManager();
+		m.addTeacher("Neel", 40, 2, "Math");
+		m.addCourse("Math", 30);
+		System.out.println(m.assignTeacher(99, "Math"));
+		System.out.println(m.assignTeacher(2, "Nope"));
+	}
+
+	@Test
+	public void testManagerGetStudents() {
+		SchoolManager m = new SchoolManager();
+		m.addStudent("Abhi", 19, 1, 12);
+		m.getStudents().clear();
+		System.out.println(m.getStudents().size());
+	}
+
+	@Test
+	public void testManagerGetTeachers() {
+		SchoolManager m = new SchoolManager();
+		m.addTeacher("Neel", 40, 2, "Math");
+		m.getTeachers().clear();
+		System.out.println(m.getTeachers().size());
+	}
+
+	@Test
+	public void testManagerGetCourses() {
+		SchoolManager m = new SchoolManager();
+		m.addCourse("Math", 30);
+		m.getCourses().clear();
+		System.out.println(m.getCourses().size());
+	}
+
+	@Test
+	public void testManagerToString() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m);
+	}
 }
