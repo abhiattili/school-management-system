@@ -285,4 +285,73 @@ public class StudentTests {
 		System.out.println(c.getLocationInfo());
 	}
 
+	// online course tests vvvv
+
+	@Test
+	public void testOnlineCourseConstructor() {
+		OnlineCourse c = new OnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		System.out.println(c.getClassName());
+		System.out.println(c.getCapacity());
+		System.out.println(c.getMeetingLink());
+	}
+
+	@Test
+	public void testGetMeetingLink() {
+		OnlineCourse c = new OnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		System.out.println(c.getMeetingLink());
+	}
+
+	@Test
+	public void testSetMeetingLink() {
+		OnlineCourse c = new OnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		c.setMeetingLink("https://zoom.us/j/67890");
+		System.out.println(c.getMeetingLink());
+	}
+
+	@Test
+	public void testOnlineGetCourseType() {
+		Course c = new OnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		System.out.println(c.getCourseType());
+	}
+
+	@Test
+	public void testOnlineGetLocationInfo() {
+		Course c = new OnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		System.out.println(c.getLocationInfo());
+	}
+
+	// in-person course tests vv
+
+	@Test
+	public void testInPersonCourseConstructor() {
+		InPersonCourse c = new InPersonCourse("Math", 30, "Room 101");
+		System.out.println(c.getClassName());
+		System.out.println(c.getCapacity());
+		System.out.println(c.getClassroom());
+	}
+
+	@Test
+	public void testGetClassroom() {
+		InPersonCourse c = new InPersonCourse("Math", 30, "Room 101");
+		System.out.println(c.getClassroom());
+	}
+
+	@Test
+	public void testSetClassroom() {
+		InPersonCourse c = new InPersonCourse("Math", 30, "Room 101");
+		c.setClassroom("Room 202");
+		System.out.println(c.getClassroom());
+	}
+
+	@Test
+	public void testInPersonGetCourseType() {
+		Course c = new InPersonCourse("Math", 30, "Room 101");
+		System.out.println(c.getCourseType());
+	}
+
+	@Test
+	public void testInPersonGetLocationInfo() {
+		Course c = new InPersonCourse("Math", 30, "Room 101");
+		System.out.println(c.getLocationInfo());
+	}
 }

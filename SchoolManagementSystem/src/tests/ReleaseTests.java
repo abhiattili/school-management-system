@@ -281,4 +281,73 @@ public class ReleaseTests {
 		System.out.println(c.getLocationInfo());
 	}
 
+	// online course edge cases vvvv
+
+	@Test
+	public void testOnlineCourseConstructor() {
+		OnlineCourse c = new OnlineCourse("", 0, "");
+		System.out.println(c.getClassName());
+		System.out.println(c.getCapacity());
+		System.out.println(c.getMeetingLink());
+	}
+
+	@Test
+	public void testGetMeetingLink() {
+		OnlineCourse c = new OnlineCourse("Math", 30, null);
+		System.out.println(c.getMeetingLink());
+	}
+
+	@Test
+	public void testSetMeetingLink() {
+		OnlineCourse c = new OnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		c.setMeetingLink("");
+		System.out.println(c.getMeetingLink());
+	}
+
+	@Test
+	public void testOnlineGetCourseType() {
+		Course c = new OnlineCourse("", 0, "");
+		System.out.println(c.getCourseType());
+	}
+
+	@Test
+	public void testOnlineGetLocationInfo() {
+		Course c = new OnlineCourse("", 0, "");
+		System.out.println(c.getLocationInfo());
+	}
+
+	// in-person course edge cases vv
+
+	@Test
+	public void testInPersonCourseConstructor() {
+		InPersonCourse c = new InPersonCourse("", 0, "");
+		System.out.println(c.getClassName());
+		System.out.println(c.getCapacity());
+		System.out.println(c.getClassroom());
+	}
+
+	@Test
+	public void testGetClassroom() {
+		InPersonCourse c = new InPersonCourse("Math", 30, null);
+		System.out.println(c.getClassroom());
+	}
+
+	@Test
+	public void testSetClassroom() {
+		InPersonCourse c = new InPersonCourse("Math", 30, "Room 101");
+		c.setClassroom("");
+		System.out.println(c.getClassroom());
+	}
+
+	@Test
+	public void testInPersonGetCourseType() {
+		Course c = new InPersonCourse("", 0, "");
+		System.out.println(c.getCourseType());
+	}
+
+	@Test
+	public void testInPersonGetLocationInfo() {
+		Course c = new InPersonCourse("", 0, "");
+		System.out.println(c.getLocationInfo());
+	}
 }
