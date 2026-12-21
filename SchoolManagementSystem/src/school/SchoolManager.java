@@ -150,6 +150,7 @@ public class SchoolManager {
 	}
 
 	public String toString() {
-		return "School: " + students.size() + " students, " + teachers.size() + " teachers, " + courses.size() + " courses";
+		return "School: " + students.size() + " students, " + teachers.size() + " teachers, " + courses.size()
+				+ " courses";
 	}
 }
