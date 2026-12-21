@@ -489,4 +489,21 @@ public class ReleaseTests {
 		SchoolManager m = new SchoolManager();
 		System.out.println(m);
 	}
+
+	// file save and load edge cases vvvv
+
+	@Test
+	public void testSaveToFile() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.saveToFile(""));
+		System.out.println(m.saveToFile(null));
+	}
+
+	@Test
+	public void testLoadFromFile() {
+		SchoolManager m = new SchoolManager();
+		System.out.println(m.loadFromFile("does_not_exist.txt"));
+		System.out.println(m.loadFromFile(""));
+	}
+
 }

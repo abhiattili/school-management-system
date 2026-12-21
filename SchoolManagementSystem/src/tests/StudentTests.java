@@ -500,4 +500,35 @@ public class StudentTests {
 		m.addCourse("Math", 30);
 		System.out.println(m);
 	}
+
+	// file save and load tests vvvv
+
+	@Test
+	public void testSaveToFile() {
+		SchoolManager m = new SchoolManager();
+		m.addStudent("Abhi", 19, 1, 12);
+		m.findStudent(1).addGrade(90);
+		m.addTeacher("Neel", 40, 2, "Math");
+		m.addOnlineCourse("Math", 30, "https://zoom.us/j/12345");
+		m.assignTeacher(2, "Math");
+		m.enrollStudent(1, "Math");
+		System.out.println(m.saveToFile("test_school.txt"));
+	}
+
+	@Test
+	public void testLoadFromFile() {
+		SchoolManager m1 = new SchoolManager();
+		m1.addStudent("Abhi", 19, 1, 12);
+		m1.findStudent(1).addGrade(90);
+		m1.addTeacher("Neel", 40, 2, "Math");
+		m1.addInPersonCourse("Math", 30, "Room 101");
+		m1.assignTeacher(2, "Math");
+		m1.enrollStudent(1, "Math");
+		m1.saveToFile("test_school.txt");
+
+		SchoolManager m2 = new SchoolManager();
+		System.out.println(m2.loadFromFile("test_school.txt"));
+		System.out.println(m2);
+	}
+
 }

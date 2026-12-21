@@ -1,6 +1,7 @@
 package school;
 
-import java.util.ArrayList;
+import java.util.*;
+import java.io.*;
 
 public class SchoolManager {
 	private ArrayList<Student> students;
@@ -153,4 +154,134 @@ public class SchoolManager {
 		return "School: " + students.size() + " students, " + teachers.size() + " teachers, " + courses.size()
 				+ " courses";
 	}
+
+	public boolean saveToFile(String filename) {
+		if (filename == null || filename.isEmpty()) {
+			return false;
+		}
+		try {
+			PrintWriter out = new PrintWriter(new FileWriter(filename));
+
+			for (int i = 0; i < students.size(); i++) {
+				Student s = students.get(i);
+				String gradesText = "";
+				ArrayList<Double> grades = s.getGrades();
+				for (int j = 0; j < grades.size(); j++) {
+					if (j > 0) {
+						gradesText += ";";
+					}
+					gradesText += grades.get(j);
+				}
+				out.println("STUDENT," + s.getName() + "," + s.getAge() + "," + s.getId() + "," + s.getGradeLevel()
+						+ "," + gradesText);
+			}
+
+			for (int i = 0; i < teachers.size(); i++) {
+				Teacher t = teachers.get(i);
+				out.println("TEACHER," + t.getName() + "," + t.getAge() + "," + t.getId() + "," + t.getSubject());
+			}
+
+			for (int i = 0; i < courses.size(); i++) {
+				Course c = courses.get(i);
+				if (c.getCourseType().equals("Online")) {
+					out.println("ONLINE," + c.getClassName() + "," + c.getCapacity() + "," + c.getLocationInfo());
+				} else if (c.getCourseType().equals("In-Person")) {
+					out.println("INPERSON," + c.getClassName() + "," + c.getCapacity() + "," + c.getLocationInfo());
+				} else {
+					out.println("COURSE," + c.getClassName() + "," + c.getCapacity());
+				}
+			}
+
+			for (int i = 0; i < courses.size(); i++) {
+				Course c = courses.get(i);
+				if (c.getTeacher() != null) {
+					out.println("ASSIGN," + c.getTeacher().getId() + "," + c.getClassName());
+				}
+			}
+
+			for (int i = 0; i < courses.size(); i++) {
+				Course c = courses.get(i);
+				ArrayList<Student> enrolled = c.getEnrolledStudents();
+				for (int j = 0; j < enrolled.size(); j++) {
+					out.println("ENROLL," + enrolled.get(j).getId() + "," + c.getClassName());
+				}
+			}
+
+			out.close();
+			return true;
+		} catch (IOException e) {
+			return false;
+		}
+	}
+
+	public boolean loadFromFile(String filename) {
+		if (filename == null || filename.isEmpty()) {
+			return false;
+		}
+		try {
+			Scanner fileScanner = new Scanner(new File(filename));
+			students.clear();
+			teachers.clear();
+			courses.clear();
+
+			while (fileScanner.hasNextLine()) {
+				String line = fileScanner.nextLine();
+				if (line.isEmpty()) {
+					continue;
+				}
+				String[] parts = line.split(",");
+				String type = parts[0];
+
+				if (type.equals("STUDENT") && parts.length >= 5) {
+					String name = parts[1];
+					int age = Integer.parseInt(parts[2]);
+					int id = Integer.parseInt(parts[3]);
+					int gradeLevel = Integer.parseInt(parts[4]);
+					addStudent(name, age, id, gradeLevel);
+
+					if (parts.length >= 6 && !parts[5].isEmpty()) {
+						Student s = findStudent(id);
+						String[] gradeParts = parts[5].split(";");
+						for (int i = 0; i < gradeParts.length; i++) {
+							s.addGrade(Double.parseDouble(gradeParts[i]));
+						}
+					}
+				} else if (type.equals("TEACHER") && parts.length >= 5) {
+					String name = parts[1];
+					int age = Integer.parseInt(parts[2]);
+					int id = Integer.parseInt(parts[3]);
+					String subject = parts[4];
+					addTeacher(name, age, id, subject);
+				} else if (type.equals("COURSE") && parts.length >= 3) {
+					String className = parts[1];
+					int capacity = Integer.parseInt(parts[2]);
+					addCourse(className, capacity);
+				} else if (type.equals("ONLINE") && parts.length >= 4) {
+					String className = parts[1];
+					int capacity = Integer.parseInt(parts[2]);
+					String link = parts[3];
+					addOnlineCourse(className, capacity, link);
+				} else if (type.equals("INPERSON") && parts.length >= 4) {
+					String className = parts[1];
+					int capacity = Integer.parseInt(parts[2]);
+					String room = parts[3];
+					addInPersonCourse(className, capacity, room);
+				} else if (type.equals("ASSIGN") && parts.length >= 3) {
+					int teacherId = Integer.parseInt(parts[1]);
+					String className = parts[2];
+					assignTeacher(teacherId, className);
+				} else if (type.equals("ENROLL") && parts.length >= 3) {
+					int studentId = Integer.parseInt(parts[1]);
+					String className = parts[2];
+					enrollStudent(studentId, className);
+				}
+			}
+
+			fileScanner.close();
+			return true;
+		} catch (FileNotFoundException e) {
+			return false;
+		}
+	}
+
 }

@@ -54,6 +54,12 @@ public class Main {
 			case 13:
 				showAverage();
 				break;
+			case 14:
+				saveData();
+				break;
+			case 15:
+				loadData();
+				break;
 			case 0:
 				running = false;
 				break;
@@ -79,6 +85,8 @@ public class Main {
 		System.out.println("11. Remove a course");
 		System.out.println("12. Add a grade to a student");
 		System.out.println("13. Show a student's average grade");
+		System.out.println("14. Save data to a file");
+		System.out.println("15. Load data from a file");
 		System.out.println(" 0. Quit");
 	}
 
@@ -168,8 +176,8 @@ public class Main {
 		}
 		for (int i = 0; i < students.size(); i++) {
 			Student s = students.get(i);
-			System.out.println(s + ", grade " + s.getGradeLevel() + ", average " + s.getAverageGrade()
-					+ ", courses " + s.getEnrolledCourses().size());
+			System.out.println(s + ", grade " + s.getGradeLevel() + ", average " + s.getAverageGrade() + ", courses "
+					+ s.getEnrolledCourses().size());
 		}
 	}
 
@@ -195,9 +203,9 @@ public class Main {
 			if (c.getTeacher() != null) {
 				teacherName = c.getTeacher().getName();
 			}
-			System.out.println(c.getClassName() + " (" + c.getCourseType() + "), "
-					+ c.getEnrolledStudents().size() + "/" + c.getCapacity() + " students, teacher: "
-					+ teacherName + ", location: " + c.getLocationInfo());
+			System.out.println(c.getClassName() + " (" + c.getCourseType() + "), " + c.getEnrolledStudents().size()
+					+ "/" + c.getCapacity() + " students, teacher: " + teacherName + ", location: "
+					+ c.getLocationInfo());
 		}
 	}
 
@@ -274,4 +282,23 @@ public class Main {
 		}
 		System.out.println(student.getName() + "'s average grade: " + student.getAverageGrade());
 	}
+
+	private static void saveData() {
+		String filename = readLine("Filename to save to: ");
+		if (manager.saveToFile(filename)) {
+			System.out.println("Data saved to " + filename);
+		} else {
+			System.out.println("Could not save to that file.");
+		}
+	}
+
+	private static void loadData() {
+		String filename = readLine("Filename to load from: ");
+		if (manager.loadFromFile(filename)) {
+			System.out.println("Data loaded from " + filename);
+		} else {
+			System.out.println("Could not load from that file.");
+		}
+	}
+
 }
